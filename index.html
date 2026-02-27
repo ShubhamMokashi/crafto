@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Crafto — Scandinavian Living</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F5F3EF;
+  --blue-l:#B8CCD6;
+  --dark:#0D1117;
+  --warm:#E8E2D9;
+  --gold:#C4A882;
+  --gold2:#D4B896;
+  --text:#8A9BA3;
+  --accent:#7B9EAB;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',sans-serif;
+  --glow:0 0 40px rgba(196,168,130,0.3);
+  --nav-h:64px;
+}
+
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--sans);background:var(--dark);color:var(--cream);overflow-x:hidden;min-height:100vh}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:900;                          /* ← HIGH z-index, above everything */
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;
+  height:var(--nav-h);
+  background:rgba(13,17,23,0.82);       /* always semi-transparent so it's always legible */
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(196,168,130,.08);
+  transition:background .4s ease, box-shadow .4s ease;
+}
+nav.scrolled{
+  background:rgba(13,17,23,0.96);
+  box-shadow:0 2px 24px rgba(0,0,0,.4);
+  border-bottom-color:rgba(196,168,130,.14);
+}
+.nav-logo{
+  font-family:var(--serif);font-size:1.5rem;font-weight:600;
+  letter-spacing:.06em;color:var(--cream);text-decoration:none;
+  position:relative;z-index:901;
+}
+.nav-logo span{color:var(--gold)}
+
+/* Desktop nav links */
+.nav-links-desktop{
+  display:none;       /* shown via media query, NOT JS */
+  gap:28px;list-style:none;
+  align-items:center;
+}
+.nav-links-desktop a{
+  font-size:.75rem;font-weight:300;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--cream);text-decoration:none;opacity:.6;transition:opacity .3s;
+}
+.nav-links-desktop a:hover{opacity:1}
+
+.nav-right{display:flex;align-items:center;gap:14px;position:relative;z-index:901;}
+.nav-cart-btn{
+  position:relative;background:none;border:1px solid rgba(196,168,130,.3);
+  border-radius:50px;padding:8px 16px;
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);cursor:pointer;transition:all .3s;font-family:var(--sans);
+}
+.cart-badge{
+  position:absolute;top:-6px;right:-6px;
+  width:18px;height:18px;background:var(--gold);
+  border-radius:50%;font-size:.6rem;color:var(--dark);
+  display:flex;align-items:center;justify-content:center;font-weight:500;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* Hamburger */
+.menu-btn{
+  width:40px;height:40px;background:none;border:1px solid rgba(196,168,130,.2);
+  border-radius:50%;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:5px;cursor:pointer;transition:all .3s;
+  flex-shrink:0;
+}
+.menu-btn span{
+  display:block;width:18px;height:1px;background:var(--cream);
+  transition:all .3s;transform-origin:center;
+}
+.menu-btn.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.menu-btn.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* MOBILE MENU — full screen overlay above everything */
+.mobile-menu{
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;     /* full viewport */
+  z-index:950;                        /* above nav */
+  background:rgba(13,17,23,0.98);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:36px;
+  transform:translateX(100%);
+  transition:transform .45s cubic-bezier(.77,0,.18,1);
+  pointer-events:none;
+}
+.mobile-menu.open{
+  transform:translateX(0);
+  pointer-events:all;
+}
+/* The links inside mobile menu */
+.mobile-menu a{
+  font-family:var(--serif);font-size:2.8rem;font-weight:300;
+  color:rgba(245,243,239,.7);text-decoration:none;
+  transition:color .3s;letter-spacing:.02em;
+  display:block;
+  text-align:center;
+  padding:8px 40px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.mobile-menu a:hover,
+.mobile-menu a:active{color:var(--gold)}
+
+/* Close button inside mobile menu */
+.mobile-close{
+  position:absolute;top:20px;right:20px;
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(196,168,130,.3);
+  background:none;color:var(--cream);
+  font-size:1.2rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .3s,color .3s;
+}
+.mobile-close:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ─── HERO ─── */
+/* FIX: use min-height instead of height so content flows naturally.
+   The carousel animation no longer stretches the hero to cover nav. */
+.hero{
+  position:relative;
+  min-height:100svh;          /* ← min-height, not height */
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;
+  padding-top:calc(var(--nav-h) + 24px);  /* push content below fixed nav */
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 60%, #1a2228 0%, #0D1117 70%);
+}
+.hero-bg-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(196,168,130,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(196,168,130,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at center,black 30%,transparent 75%);
+  pointer-events:none;
+  z-index:0;
+}
+.hero-glow{
+  position:absolute;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(196,168,130,.12) 0%,transparent 70%);
+  border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);
+  animation:pulseGlow 4s ease-in-out infinite;
+  pointer-events:none;z-index:0;
+}
+.hero-content{
+  position:relative;z-index:2;text-align:center;padding:0 24px;
+  margin-bottom:40px;
+}
+.hero-tag{
+  display:inline-block;font-size:.65rem;font-weight:400;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold);
+  border:1px solid rgba(196,168,130,.3);border-radius:50px;
+  padding:6px 16px;margin-bottom:24px;
+  animation:fadeUp .8s ease both;
+}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(2.8rem,8vw,5rem);
+  font-weight:300;line-height:1.06;color:var(--cream);margin-bottom:20px;
+  animation:fadeUp .9s .15s ease both;
+}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{
+  font-size:.88rem;font-weight:300;line-height:1.8;color:var(--text);
+  max-width:340px;margin:0 auto 36px;
+  animation:fadeUp .9s .3s ease both;
+}
+.hero-actions{
+  display:flex;gap:12px;align-items:center;justify-content:center;
+  animation:fadeUp .9s .45s ease both;flex-wrap:wrap;
+}
+
+/* ─── CAROUSEL ─── */
+.carousel-section{
+  position:relative;z-index:2;width:100%;
+  padding:0;overflow:visible;
+  animation:fadeIn 1.2s .5s ease both;
+}
+.carousel-wrapper{
+  position:relative;width:100%;height:300px;
+  display:flex;align-items:center;justify-content:center;
+  perspective:1000px;
+}
+.carousel-track{
+  position:relative;width:200px;height:260px;
+  transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.25,.46,.45,.94);
+}
+.carousel-card{
+  position:absolute;top:0;left:0;width:200px;height:260px;
+  border-radius:20px;overflow:hidden;
+  backface-visibility:hidden;cursor:pointer;transition:box-shadow .3s;
+}
+.carousel-card::before{
+  content:'';position:absolute;inset:0;z-index:2;
+  background:linear-gradient(to bottom,transparent 40%,rgba(13,17,23,.92) 100%);
+}
+.carousel-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.carousel-card:active img{transform:scale(1.05)}
+.card-info{position:absolute;bottom:0;left:0;right:0;z-index:3;padding:20px 18px}
+.card-name{font-family:var(--serif);font-size:1.3rem;font-weight:400;color:var(--cream)}
+.card-price{font-size:.75rem;color:var(--gold);margin-top:4px;letter-spacing:.06em}
+.card-mat{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,243,239,.5);margin-top:2px}
+.carousel-card.active{box-shadow:0 0 60px rgba(196,168,130,.35),0 30px 60px rgba(0,0,0,.6)}
+.carousel-nav{display:flex;gap:10px;justify-content:center;margin-top:24px;padding:0 24px}
+.c-dot{width:6px;height:6px;border-radius:3px;background:rgba(196,168,130,.3);transition:all .4s ease;cursor:pointer}
+.c-dot.active{width:24px;background:var(--gold)}
+.carousel-progress{width:160px;height:2px;background:rgba(196,168,130,.15);border-radius:1px;margin:14px auto 0;overflow:hidden}
+.carousel-progress-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:1px;transition:width .6s ease}
+
+/* ─── SCROLL INDICATOR ─── */
+.scroll-ind{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;opacity:.4;
+  animation:fadeUp .9s .8s ease both;
+}
+.scroll-dot{width:6px;height:10px;border:1px solid rgba(245,243,239,.5);border-radius:3px;position:relative;overflow:hidden}
+.scroll-dot::after{
+  content:'';position:absolute;left:1px;top:1px;width:2px;height:2px;border-radius:50%;background:var(--cream);
+  animation:scrollBounce 2s 2s ease-in-out infinite;
+}
+
+/* ─── MARQUEE ─── */
+.marquee-wrap{background:linear-gradient(90deg,var(--gold) 0%,var(--gold2) 100%);padding:14px 0;overflow:hidden}
+.marquee-track{display:flex;gap:0;white-space:nowrap;animation:marquee 16s linear infinite}
+.marquee-item{
+  font-family:var(--serif);font-size:.9rem;font-style:italic;font-weight:300;
+  color:var(--dark);opacity:.85;padding:0 32px;border-right:1px solid rgba(13,17,23,.2);
+}
+
+/* ─── SECTION BASE ─── */
+.section{padding:80px 24px}
+.section-label{display:block;font-size:.64rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.section-title{font-family:var(--serif);font-size:clamp(2rem,6vw,3rem);font-weight:300;line-height:1.15;margin-bottom:40px}
+
+/* ─── CATEGORIES ─── */
+.categories-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cat-card{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:3/4;cursor:pointer}
+.cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.25,.46,.45,.94)}
+.cat-card:active img{transform:scale(1.08)}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,.85) 0%,transparent 55%);display:flex;align-items:flex-end;padding:20px 16px}
+.cat-name{font-family:var(--serif);font-size:1.2rem;font-weight:300;color:var(--cream)}
+.cat-count{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,243,239,.5);margin-top:3px}
+.cat-card::after{content:'';position:absolute;inset:0;background:rgba(196,168,130,.0);transition:background .3s}
+.cat-card:active::after{background:rgba(196,168,130,.08)}
+
+/* ─── SPLIT FEATURE ─── */
+.split-feature{background:#111820;border-radius:24px;margin:0 16px;overflow:hidden}
+.split-img{position:relative;height:320px;overflow:hidden}
+.split-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.split-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,#111820 100%)}
+.split-content{padding:32px 28px 40px}
+.split-content .section-title{margin-bottom:16px;font-size:1.9rem}
+.split-content p{font-size:.86rem;font-weight:300;line-height:1.9;color:var(--text);margin-bottom:32px}
+
+/* ─── PRODUCTS ─── */
+.products-section{background:#0a0e12;padding:80px 24px}
+.products-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.product-card{background:#111820;border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}
+.product-card:active{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.product-img{position:relative;aspect-ratio:1/1;overflow:hidden;background:#1a2028}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.product-card:active .product-img img{transform:scale(1.06)}
+.product-badge{position:absolute;top:10px;left:10px;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400;padding:4px 10px;border-radius:50px}
+.product-badge.new{background:var(--gold);color:var(--dark)}
+.product-badge.best{background:rgba(13,17,23,.8);color:var(--cream);border:1px solid rgba(196,168,130,.3)}
+.product-badge.sale{background:#E06B6B;color:#fff}
+.product-info{padding:14px 14px 18px}
+.product-name{font-family:var(--serif);font-size:1.05rem;font-weight:400;margin-bottom:4px;line-height:1.3}
+.product-mat{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin-bottom:12px}
+.product-footer{display:flex;justify-content:space-between;align-items:center}
+.product-price{font-family:var(--serif);font-size:1.1rem;font-weight:300;color:var(--cream)}
+.add-btn{width:32px;height:32px;border-radius:50%;background:var(--gold);border:none;color:var(--dark);font-size:1.1rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;font-weight:300}
+.add-btn:active{transform:scale(.92);background:var(--gold2)}
+
+/* ─── STATS ─── */
+.stats-section{
+  background:linear-gradient(135deg,#111820,#0d1520);padding:60px 24px;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+  border-top:1px solid rgba(196,168,130,.08);border-bottom:1px solid rgba(196,168,130,.08);
+}
+.stat-item{padding:32px 20px;text-align:center;background:#111820}
+.stat-num{
+  font-family:var(--serif);font-size:2.8rem;font-weight:300;color:var(--gold);line-height:1;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-label{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text);margin-top:6px}
+
+/* ─── TESTIMONIAL ─── */
+.testimonial-section{
+  background:linear-gradient(135deg,#1a2230 0%,#111820 100%);
+  padding:80px 24px;text-align:center;position:relative;overflow:hidden;
+}
+.testimonial-section::before{
+  content:'"';position:absolute;top:-20px;left:50%;transform:translateX(-50%);
+  font-family:var(--serif);font-size:18rem;color:rgba(196,168,130,.04);line-height:1;pointer-events:none;
+}
+.testimonial-quote{font-family:var(--serif);font-size:1.3rem;font-weight:300;font-style:italic;line-height:1.6;color:var(--cream);margin-bottom:32px;position:relative;z-index:1}
+.author-img{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid rgba(196,168,130,.3)}
+.author-name{font-size:.85rem;font-weight:400;color:var(--cream);margin-top:12px}
+.author-role{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin-top:3px}
+.test-stars{color:var(--gold);font-size:1rem;margin-bottom:20px;letter-spacing:4px}
+
+/* ─── CRAFT SECTION ─── */
+.craft-section{padding:80px 24px}
+.craft-img-main{width:100%;height:280px;object-fit:cover;border-radius:16px;margin-bottom:16px}
+.craft-img-float{width:calc(50% - 8px);height:160px;object-fit:cover;border-radius:12px}
+
+/* ─── NEWSLETTER ─── */
+.newsletter{background:#0a0e12;padding:80px 24px;text-align:center;border-top:1px solid rgba(196,168,130,.08)}
+.nl-form{display:flex;flex-direction:column;gap:12px;max-width:400px;margin:0 auto}
+.nl-input{
+  padding:14px 20px;border:1px solid rgba(196,168,130,.2);border-radius:50px;
+  background:rgba(196,168,130,.05);font-family:var(--sans);font-size:.85rem;
+  color:var(--cream);outline:none;transition:border-color .3s;-webkit-appearance:none;
+}
+.nl-input:focus{border-color:var(--gold)}
+.nl-input::placeholder{color:rgba(245,243,239,.3)}
+
+/* ─── FOOTER ─── */
+footer{background:#080b0f;padding:50px 24px 32px;color:var(--cream)}
+.footer-brand{font-family:var(--serif);font-size:1.8rem;font-weight:300;margin-bottom:10px}
+.footer-tagline{font-size:.8rem;font-weight:300;color:var(--text);line-height:1.7;margin-bottom:36px}
+.footer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:40px}
+.footer-heading{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;opacity:.8}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links a{font-size:.8rem;font-weight:300;opacity:.5;text-decoration:none;color:var(--cream);transition:opacity .3s}
+.footer-links a:active{opacity:1}
+.footer-bottom{border-top:1px solid rgba(245,243,239,.08);padding-top:22px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.footer-copy{font-size:.7rem;opacity:.3;letter-spacing:.06em}
+.social-links{display:flex;gap:18px}
+.social-links a{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.4;color:var(--cream);text-decoration:none}
+
+/* ─── BUTTONS ─── */
+.btn-primary{
+  display:inline-block;font-size:.72rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;
+  padding:14px 30px;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);
+  color:var(--dark);border:none;border-radius:50px;cursor:pointer;
+  text-decoration:none;transition:all .3s;font-family:var(--sans);
+  box-shadow:0 8px 30px rgba(196,168,130,.25);
+}
+.btn-primary:active{transform:translateY(-1px);box-shadow:0 12px 40px rgba(196,168,130,.4)}
+.btn-ghost{
+  display:inline-block;font-size:.72rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;
+  padding:13px 26px;background:transparent;color:var(--cream);
+  border:1px solid rgba(245,243,239,.25);border-radius:50px;cursor:pointer;
+  text-decoration:none;transition:all .3s;font-family:var(--sans);
+}
+.btn-ghost:active{border-color:var(--gold);color:var(--gold)}
+
+/* ─── CART DRAWER ─── */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:800;opacity:0;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(4px)}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-drawer{position:fixed;right:-100%;bottom:0;top:0;width:min(400px,100%);z-index:850;background:#111820;border-left:1px solid rgba(196,168,130,.1);transition:right .45s cubic-bezier(.25,.46,.45,.94);display:flex;flex-direction:column}
+.cart-drawer.open{right:0}
+.cart-header{padding:22px 24px;border-bottom:1px solid rgba(196,168,130,.1);display:flex;justify-content:space-between;align-items:center}
+.cart-title{font-family:var(--serif);font-size:1.3rem;font-weight:300;color:var(--cream)}
+.cart-close{background:none;border:1px solid rgba(196,168,130,.2);border-radius:50%;width:32px;height:32px;color:var(--cream);opacity:.6;cursor:pointer;font-size:.9rem;transition:all .3s}
+.cart-body{flex:1;padding:24px;overflow-y:auto}
+.cart-item{display:flex;gap:14px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid rgba(196,168,130,.08)}
+.cart-item-img{width:66px;height:66px;object-fit:cover;border-radius:10px;background:#1a2028}
+.cart-item-info{flex:1}
+.cart-item-name{font-family:var(--serif);font-size:.95rem;color:var(--cream);margin-bottom:3px}
+.cart-item-price{font-size:.78rem;color:var(--text)}
+.cart-item-qty{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:.8rem;color:var(--cream)}
+.qty-btn{width:22px;height:22px;border-radius:50%;border:1px solid rgba(196,168,130,.3);background:none;color:var(--gold);cursor:pointer;font-size:.85rem;transition:all .3s}
+.cart-footer{padding:20px 24px;border-top:1px solid rgba(196,168,130,.1)}
+.cart-total{display:flex;justify-content:space-between;font-family:var(--serif);font-size:1.15rem;color:var(--cream);margin-bottom:18px}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ─── PARTICLES ─── */
+.particles{position:absolute;inset:0;pointer-events:none;z-index:1}
+.particle{
+  position:absolute;width:3px;height:3px;background:var(--gold);border-radius:50%;opacity:0;
+  animation:particleFloat var(--dur,6s) var(--delay,0s) ease-in-out infinite;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulseGlow{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}}
+@keyframes scrollBounce{0%,100%{top:1px;opacity:1}80%{top:5px;opacity:0}}
+@keyframes particleFloat{0%{opacity:0;transform:translateY(0) scale(1)}20%{opacity:.6}80%{opacity:.3}100%{opacity:0;transform:translateY(-100px) scale(0)}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* Touch ripple */
+.ripple-container{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:rgba(196,168,130,.2);transform:scale(0);animation:rippleAnim .6s ease-out forwards;pointer-events:none}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+
+/* ─── RESPONSIVE ─── */
+@media(min-width:768px){
+  /* On desktop: show nav links, hide hamburger */
+  .nav-links-desktop{display:flex}       /* ← CSS controls this, not JS */
+  .menu-btn{display:none}
+  .mobile-menu{display:none}             /* completely hidden on desktop */
+
+  nav{padding:0 48px;height:72px;}
+  .section{padding:120px 60px}
+  .products-section{padding:120px 60px}
+  .products-grid{grid-template-columns:repeat(3,1fr)}
+  .categories-grid{grid-template-columns:repeat(4,1fr)}
+  .carousel-wrapper{height:520px}
+  .carousel-track{width:300px;height:400px}
+  .carousel-card{width:300px;height:400px}
+}
+
+@media(min-width:1024px){
+  .hero{
+    flex-direction:row;
+    align-items:center;justify-content:flex-start;
+    padding-top:0;overflow:hidden;
+  }
+  .hero-content{
+    text-align:left;margin-left:10vw;max-width:520px;margin-bottom:0;flex-shrink:0;
+  }
+  .hero-actions{justify-content:flex-start}
+  .hero-sub{margin-left:0}
+  .carousel-section{
+    flex:1;position:relative;top:auto;right:auto;
+    transform:none;width:auto;padding-right:40px;overflow:hidden;
+  }
+  .scroll-ind{display:flex}
+}
+
+/* Touch target sizing for mobile */
+@media(max-width:767px){
+  .mobile-menu a{
+    min-height:60px;
+    display:flex;align-items:center;justify-content:center;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Cart Overlay -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- Cart Drawer -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <span class="cart-title">Your Cart (<span id="cartCount">0</span>)</span>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div id="cartEmpty" style="text-align:center;padding:60px 20px;color:var(--text);display:none">
+      <div style="font-size:2.5rem;margin-bottom:16px;opacity:.3">🛋</div>
+      <div style="font-family:var(--serif);font-size:1.2rem;color:var(--cream);margin-bottom:8px">Your cart is empty</div>
+      <div style="font-size:.8rem;opacity:.6">Add some beautiful pieces</div>
+    </div>
+    <div id="cartItems"></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Subtotal</span>
+      <span id="cartTotal" style="color:var(--gold)">₹0</span>
+    </div>
+    <div style="font-size:.7rem;color:var(--text);text-align:center;margin-bottom:16px;opacity:.7">Free delivery on orders above ₹50,000</div>
+    <a href="#" class="btn-primary" style="width:100%;text-align:center;display:block;padding:15px">Checkout</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Craft<span>o</span></a>
+  <ul class="nav-links-desktop">
+    <li><a href="#categories">Collection</a></li>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#craft">Story</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-cart-btn" onclick="openCart()">
+      Cart <span class="cart-badge" id="navCartBadge" style="display:none">0</span>
+    </button>
+    <button class="menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu — separate from nav so it can be full screen -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <button class="mobile-close" onclick="closeMenu()" aria-label="Close menu">✕</button>
+  <a href="#categories" onclick="closeMenu()">Collection</a>
+  <a href="#products" onclick="closeMenu()">Shop</a>
+  <a href="#craft" onclick="closeMenu()">Story</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-content">
+    <span class="hero-tag">✦ New Collection 2025</span>
+    <h1>Designed for<br><em>Modern</em><br>Living.</h1>
+    <p class="hero-sub">Handcrafted Scandinavian furniture that transforms your space into a sanctuary of calm and refined beauty.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Explore Collection</a>
+      <a href="#craft" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+
+  <!-- 3D CAROUSEL -->
+  <div class="carousel-section" id="carouselSection">
+    <div class="carousel-wrapper">
+      <div class="carousel-track" id="carouselTrack"></div>
+    </div>
+    <div class="carousel-nav" id="carouselNav"></div>
+    <div class="carousel-progress">
+      <div class="carousel-progress-bar" id="progressBar" style="width:16.6%"></div>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <div class="scroll-dot"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Handcrafted Excellence</span>
+    <span class="marquee-item">Sustainable Materials</span>
+    <span class="marquee-item">Scandinavian Design</span>
+    <span class="marquee-item">Lifetime Craftsmanship</span>
+    <span class="marquee-item">Free Delivery</span>
+    <span class="marquee-item">Bespoke Orders</span>
+    <span class="marquee-item">Handcrafted Excellence</span>
+    <span class="marquee-item">Sustainable Materials</span>
+    <span class="marquee-item">Scandinavian Design</span>
+    <span class="marquee-item">Lifetime Craftsmanship</span>
+    <span class="marquee-item">Free Delivery</span>
+    <span class="marquee-item">Bespoke Orders</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <span class="section-label reveal">Browse by Category</span>
+  <h2 class="section-title reveal reveal-delay-1">Every Room,<br>Reimagined.</h2>
+  <div class="categories-grid">
+    <div class="cat-card reveal reveal-delay-1 ripple-container" onclick="ripple(event,this)">
+      <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&q=80" alt="Chairs" loading="lazy">
+      <div class="cat-overlay"><div><div class="cat-name">Chairs</div><div class="cat-count">24 pieces</div></div></div>
+    </div>
+    <div class="cat-card reveal reveal-delay-2 ripple-container" onclick="ripple(event,this)">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Sofas" loading="lazy">
+      <div class="cat-overlay"><div><div class="cat-name">Sofas</div><div class="cat-count">18 pieces</div></div></div>
+    </div>
+    <div class="cat-card reveal reveal-delay-3 ripple-container" onclick="ripple(event,this)">
+      <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&q=80" alt="Tables" loading="lazy">
+      <div class="cat-overlay"><div><div class="cat-name">Tables</div><div class="cat-count">31 pieces</div></div></div>
+    </div>
+    <div class="cat-card reveal reveal-delay-3 ripple-container" onclick="ripple(event,this)">
+      <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80" alt="Bedroom" loading="lazy">
+      <div class="cat-overlay"><div><div class="cat-name">Bedroom</div><div class="cat-count">15 pieces</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPLIT FEATURE -->
+<div style="padding:0 0 80px" id="about">
+  <div class="split-feature reveal">
+    <div class="split-img">
+      <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80" alt="Lifestyle" loading="lazy">
+    </div>
+    <div class="split-content">
+      <span class="section-label">The Crafto Way</span>
+      <h2 class="section-title">Where Function<br>Meets <em>Beauty.</em></h2>
+      <p>Every Crafto piece begins in our Oslo studio, where our designers obsess over proportion, material, and the way light falls across a surface. We source only FSC-certified timber and natural fibres.</p>
+      <a href="#products" class="btn-primary">Shop Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stat-item reveal">
+    <div class="stat-num" data-target="2" data-suffix="+">0+</div>
+    <div class="stat-label">Years crafting</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <div class="stat-num" data-target="1000" data-suffix="+">0</div>
+    <div class="stat-label">Happy homes</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Solid wood</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <div class="stat-num">10Y</div>
+    <div class="stat-label">Warranty</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px">
+    <div class="reveal">
+      <span class="section-label">Best Sellers</span>
+      <h2 class="section-title" style="margin-bottom:0">Our Most<br>Loved Pieces.</h2>
+    </div>
+    <a href="#" class="btn-ghost reveal reveal-delay-2" style="align-self:flex-end">View All</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal reveal-delay-1 ripple-container" onclick="ripple(event,this)">
+      <div class="product-img"><img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&q=80" alt="Chair" loading="lazy"><span class="product-badge new">New</span></div>
+      <div class="product-info"><div class="product-name">Solen Chair</div><div class="product-mat">Oak · Ivory Linen</div><div class="product-footer"><span class="product-price">₹42,000</span><button class="add-btn" onclick="event.stopPropagation();addToCart({id:'solen-chair',name:'Solen Chair',mat:'Oak · Ivory Linen',price:42000,img:'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=200&q=80'})">+</button></div></div>
+    </div>
+    <div class="product-card reveal reveal-delay-2 ripple-container" onclick="ripple(event,this)">
+      <div class="product-img"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Sofa" loading="lazy"><span class="product-badge best">Bestseller</span></div>
+      <div class="product-info"><div class="product-name">Berg Sofa</div><div class="product-mat">Walnut · Sage Wool</div><div class="product-footer"><span class="product-price">₹1,18,000</span><button class="add-btn" onclick="event.stopPropagation();addToCart({id:'berg-sofa',name:'Berg Sofa',mat:'Walnut · Sage Wool',price:118000,img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=200&q=80'})">+</button></div></div>
+    </div>
+    <div class="product-card reveal reveal-delay-1 ripple-container" onclick="ripple(event,this)">
+      <div class="product-img"><img src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=600&q=80" alt="Table" loading="lazy"></div>
+      <div class="product-info"><div class="product-name">Fjord Table</div><div class="product-mat">Ash · Stone Top</div><div class="product-footer"><span class="product-price">₹86,000</span><button class="add-btn" onclick="event.stopPropagation();addToCart({id:'fjord-table',name:'Fjord Table',mat:'Ash · Stone Top',price:86000,img:'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=200&q=80'})">+</button></div></div>
+    </div>
+    <div class="product-card reveal reveal-delay-2 ripple-container" onclick="ripple(event,this)">
+      <div class="product-img"><img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80" alt="Bed" loading="lazy"><span class="product-badge new">New</span></div>
+      <div class="product-info"><div class="product-name">Lund Bed</div><div class="product-mat">Smoked Oak</div><div class="product-footer"><span class="product-price">₹95,000</span><button class="add-btn" onclick="event.stopPropagation();addToCart({id:'lund-bed',name:'Lund Bed',mat:'Smoked Oak',price:95000,img:'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=200&q=80'})">+</button></div></div>
+    </div>
+    <div class="product-card reveal reveal-delay-3 ripple-container" onclick="ripple(event,this)">
+      <div class="product-img"><img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=600&q=80" alt="Chair" loading="lazy"></div>
+      <div class="product-info"><div class="product-name">Stol Chair</div><div class="product-mat">Beech · Cord</div><div class="product-footer"><span class="product-price">₹18,500</span><button class="add-btn" onclick="event.stopPropagation();addToCart({id:'stol-chair',name:'Stol Chair',mat:'Beech · Cord',price:18500,img:'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=200&q=80'})">+</button></div></div>
+    </div>
+    <div class="product-card reveal reveal-delay-3 ripple-container" onclick="ripple(event,this)">
+      <div class="product-img"><img src="https://images.unsplash.com/photo-1588854337221-4cf9fa96059c?w=600&q=80" alt="Shelf" loading="lazy"><span class="product-badge sale">Sale</span></div>
+      <div class="product-info"><div class="product-name">Hylla Shelf</div><div class="product-mat">Pine · Brass</div><div class="product-footer"><span class="product-price">₹12,000</span><button class="add-btn" onclick="event.stopPropagation();addToCart({id:'hylla-shelf',name:'Hylla Shelf',mat:'Pine · Brass',price:12000,img:'https://images.unsplash.com/photo-1588854337221-4cf9fa96059c?w=200&q=80'})">+</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="test-stars reveal">★★★★★</div>
+  <p class="testimonial-quote reveal reveal-delay-1">"Crafto transformed our living room into a space we never want to leave. Every piece feels considered, timeless, and completely worth it."</p>
+  <div class="reveal reveal-delay-2" style="display:flex;flex-direction:column;align-items:center">
+    <img class="author-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Customer">
+    <div class="author-name">Priya Sharma</div>
+    <div class="author-role">Interior Designer · Mumbai</div>
+  </div>
+</section>
+
+<!-- CRAFT SECTION -->
+<section class="craft-section" id="craft">
+  <span class="section-label reveal">Our Philosophy</span>
+  <h2 class="section-title reveal reveal-delay-1">Built to Last<br>a <em>Lifetime.</em></h2>
+  <p class="reveal reveal-delay-2" style="font-size:.86rem;line-height:1.9;color:var(--text);margin-bottom:28px">Founded in 2016, Crafto was born from a single belief: that furniture should outlast trends and become part of a home's story.</p>
+  <div class="reveal reveal-delay-2">
+    <img class="craft-img-main" src="https://images.unsplash.com/photo-1581539250439-c96689b516dd?w=700&q=80" alt="Workshop" loading="lazy">
+    <div style="display:flex;gap:16px">
+      <img class="craft-img-float" src="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=400&q=80" alt="Detail" loading="lazy">
+      <img class="craft-img-float" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=80" alt="Living" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+  <span class="section-label reveal">Stay Connected</span>
+  <h2 class="section-title reveal reveal-delay-1">New Arrivals,<br>First to You.</h2>
+  <p class="reveal reveal-delay-2" style="font-size:.85rem;color:var(--text);margin-bottom:32px;max-width:360px;margin-left:auto;margin-right:auto">Join the Crafto community for exclusive launches and early access to limited collections.</p>
+  <form class="nl-form reveal reveal-delay-3" onsubmit="return false">
+    <input class="nl-input" type="email" placeholder="Your email address">
+    <button type="submit" class="btn-primary">Subscribe</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Crafto</div>
+  <p class="footer-tagline">Handcrafted Scandinavian furniture<br>for spaces that matter.</p>
+  <div class="footer-cols">
+    <div>
+      <div class="footer-heading">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">Chairs</a></li>
+        <li><a href="#">Sofas</a></li>
+        <li><a href="#">Tables</a></li>
+        <li><a href="#">Bedroom</a></li>
+        <li><a href="#">Decor</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Craft</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Showrooms</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Help</div>
+      <ul class="footer-links">
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Warranty</a></li>
+        <li><a href="#">Care Guide</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Crafto. All rights reserved.</span>
+    <div class="social-links">
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">Houzz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>60);
+},{passive:true});
+
+/* ── MOBILE MENU ── */
+function toggleMenu(){
+  const btn=document.getElementById('menuBtn');
+  const menu=document.getElementById('mobileMenu');
+  const isOpen=menu.classList.contains('open');
+  if(isOpen){
+    closeMenu();
+  }else{
+    btn.classList.add('open');
+    btn.setAttribute('aria-expanded','true');
+    menu.classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+}
+
+function closeMenu(){
+  const btn=document.getElementById('menuBtn');
+  const menu=document.getElementById('mobileMenu');
+  btn.classList.remove('open');
+  btn.setAttribute('aria-expanded','false');
+  menu.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* Close mobile menu on Escape key */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeMenu();
+});
+
+/* ── CART STATE ── */
+let cart=[];
+
+function formatPrice(n){return '₹'+n.toLocaleString('en-IN')}
+
+function renderCart(){
+  const itemsEl=document.getElementById('cartItems');
+  const emptyEl=document.getElementById('cartEmpty');
+  const footerEl=document.getElementById('cartFooter');
+  const countEl=document.getElementById('cartCount');
+  const badge=document.getElementById('navCartBadge');
+  const totalEl=document.getElementById('cartTotal');
+
+  const totalItems=cart.reduce((s,i)=>s+i.qty,0);
+  const totalPrice=cart.reduce((s,i)=>s+i.price*i.qty,0);
+
+  countEl.textContent=totalItems;
+  if(totalItems>0){badge.textContent=totalItems;badge.style.display='flex';}
+  else badge.style.display='none';
+
+  totalEl.textContent=formatPrice(totalPrice);
+
+  if(cart.length===0){
+    emptyEl.style.display='block';
+    footerEl.style.display='none';
+    itemsEl.innerHTML='';
+    return;
+  }
+  emptyEl.style.display='none';
+  footerEl.style.display='block';
+  itemsEl.innerHTML=cart.map(item=>`
+    <div class="cart-item" id="cart-item-${item.id}">
+      <img class="cart-item-img" src="${item.img}" alt="${item.name}">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${item.mat}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty('${item.id}',-1)">−</button>
+          <span>${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.id}',1)">+</button>
+          <span style="margin-left:auto;font-family:var(--serif);color:var(--gold)">${formatPrice(item.price*item.qty)}</span>
+        </div>
+      </div>
+      <button onclick="removeItem('${item.id}')" style="background:none;border:none;color:var(--text);font-size:1rem;cursor:pointer;opacity:.5;padding:0 0 0 8px;align-self:flex-start;margin-top:-2px;transition:opacity .2s">✕</button>
+    </div>
+  `).join('');
+}
+
+function addToCart(product){
+  const existing=cart.find(i=>i.id===product.id);
+  if(existing)existing.qty++;
+  else cart.push({...product,qty:1});
+  renderCart();
+  openCart();
+  const badge=document.getElementById('navCartBadge');
+  badge.style.transform='scale(1.4)';
+  setTimeout(()=>badge.style.transform='scale(1)',200);
+}
+
+function changeQty(id,delta){
+  const item=cart.find(i=>i.id===id);
+  if(!item)return;
+  item.qty+=delta;
+  if(item.qty<=0)cart=cart.filter(i=>i.id!==id);
+  renderCart();
+}
+
+function removeItem(id){
+  const el=document.getElementById('cart-item-'+id);
+  if(el){el.style.opacity='0';el.style.transform='translateX(20px)';el.style.transition='all .3s';}
+  setTimeout(()=>{cart=cart.filter(i=>i.id!==id);renderCart();},300);
+}
+
+function openCart(){
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('cartOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeCart(){
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ── RIPPLE ── */
+function ripple(e,el){
+  const r=document.createElement('span');
+  r.className='ripple';
+  const rect=el.getBoundingClientRect();
+  const size=Math.max(rect.width,rect.height)*2;
+  r.style.cssText=`width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+  el.appendChild(r);setTimeout(()=>r.remove(),700);
+}
+
+/* ── SCROLL REVEAL ── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ── PARTICLES ── */
+(function(){
+  const container=document.getElementById('particles');
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.cssText=`left:${Math.random()*100}%;top:${40+Math.random()*60}%;--dur:${5+Math.random()*6}s;--delay:${Math.random()*6}s;opacity:0;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;`;
+    container.appendChild(p);
+  }
+})();
+
+/* ─── 3D CAROUSEL ─── */
+(function(){
+  const products=[
+    {name:'Solen Chair',price:'₹42,000',rawPrice:42000,mat:'Natural Oak',img:'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&q=80'},
+    {name:'Berg Sofa',price:'₹1,18,000',rawPrice:118000,mat:'Walnut',img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80'},
+    {name:'Fjord Table',price:'₹86,000',rawPrice:86000,mat:'Solid Ash',img:'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=600&q=80'},
+    {name:'Lund Bed',price:'₹95,000',rawPrice:95000,mat:'Smoked Oak',img:'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80'},
+    {name:'Stol Chair',price:'₹18,500',rawPrice:18500,mat:'Beech',img:'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=600&q=80'},
+    {name:'Hylla Shelf',price:'₹12,000',rawPrice:12000,mat:'Pine',img:'https://images.unsplash.com/photo-1588854337221-4cf9fa96059c?w=600&q=80'},
+  ];
+
+  const track=document.getElementById('carouselTrack');
+  const navEl=document.getElementById('carouselNav');
+  const progressBar=document.getElementById('progressBar');
+  const count=products.length;
+  const radius=window.innerWidth>=768?240:170;
+
+  products.forEach((p,i)=>{
+    const angle=(i/count)*360;
+    const card=document.createElement('div');
+    card.className='carousel-card';
+    card.style.transform=`rotateY(${angle}deg) translateZ(${radius}px)`;
+    card.innerHTML=`
+      <img src="${p.img}" alt="${p.name}" loading="lazy">
+      <div class="card-info">
+        <div class="card-name">${p.name}</div>
+        <div class="card-mat">${p.mat}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+          <div class="card-price">${p.price}</div>
+          <button onclick="addToCart({id:'${p.name.toLowerCase().replace(/ /g,'-')}',name:'${p.name}',mat:'${p.mat}',price:${p.rawPrice},img:'${p.img}'})" style="background:var(--gold);border:none;border-radius:50%;width:28px;height:28px;color:var(--dark);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:300">+</button>
+        </div>
+      </div>`;
+    track.appendChild(card);
+
+    const dot=document.createElement('div');
+    dot.className='c-dot'+(i===0?' active':'');
+    dot.onclick=()=>goTo(i);
+    navEl.appendChild(dot);
+  });
+
+  let currentAngle=0,targetAngle=0,isDragging=false,startX=0,activeIdx=0,autoPlay;
+
+  function goTo(idx){activeIdx=idx;targetAngle=-(idx/count)*360;updateActive();}
+
+  function updateActive(){
+    navEl.querySelectorAll('.c-dot').forEach((d,i)=>d.classList.toggle('active',i===activeIdx));
+    progressBar.style.width=((activeIdx+1)/count*100)+'%';
+    track.querySelectorAll('.carousel-card').forEach((c,i)=>c.classList.toggle('active',i===activeIdx));
+  }
+
+  function lerp(a,b,t){return a+(b-a)*t}
+
+  (function animate(){
+    currentAngle=lerp(currentAngle,targetAngle,.08);
+    track.style.transform=`rotateY(${currentAngle}deg)`;
+    requestAnimationFrame(animate);
+  })();
+
+  function startAuto(){
+    clearInterval(autoPlay);
+    autoPlay=setInterval(()=>{activeIdx=(activeIdx+1)%count;targetAngle=-(activeIdx/count)*360;updateActive();},3000);
+  }
+  startAuto();
+
+  let touchStartX=0;
+  track.addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX;isDragging=true;clearInterval(autoPlay);},{passive:true});
+  track.addEventListener('touchmove',e=>{if(!isDragging)return;const dx=e.touches[0].clientX-touchStartX;targetAngle+=dx*0.2;touchStartX=e.touches[0].clientX;},{passive:true});
+  track.addEventListener('touchend',()=>{
+    isDragging=false;
+    const step=360/count;
+    const normalized=((-targetAngle%360)+360)%360;
+    activeIdx=Math.round(normalized/step)%count;
+    targetAngle=-(activeIdx/count)*360;updateActive();
+    setTimeout(startAuto,2000);
+  });
+
+  track.addEventListener('mousedown',e=>{isDragging=true;startX=e.clientX;clearInterval(autoPlay);});
+  window.addEventListener('mousemove',e=>{if(!isDragging)return;const dx=e.clientX-startX;targetAngle+=dx*0.3;startX=e.clientX;});
+  window.addEventListener('mouseup',()=>{
+    if(!isDragging)return;isDragging=false;
+    const step=360/count;
+    const normalized=((-targetAngle%360)+360)%360;
+    activeIdx=Math.round(normalized/step)%count;
+    targetAngle=-(activeIdx/count)*360;updateActive();
+    setTimeout(startAuto,2000);
+  });
+
+  updateActive();
+})();
+
+/* ── COUNTER ANIMATION ── */
+const counters=document.querySelectorAll('.stat-num[data-target]');
+const counterObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target;const target=parseInt(el.dataset.target);const suffix=el.dataset.suffix||'';
+    let cur=0;const step=Math.max(1,target/60);
+    const interval=setInterval(()=>{
+      cur+=step;
+      if(cur>=target){el.textContent=target.toLocaleString()+suffix;clearInterval(interval);}
+      else el.textContent=Math.floor(cur).toLocaleString();
+    },30);
+    counterObs.unobserve(el);
+  });
+},{threshold:.5});
+counters.forEach(c=>counterObs.observe(c));
+
+renderCart();
+</script>
+</body>
+</html>
